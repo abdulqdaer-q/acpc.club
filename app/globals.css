@@ -346,6 +346,7 @@ img {
   border-radius: 0;
   color: rgba(255, 255, 255, 0.88);
   background: transparent;
+  box-shadow: none;
 }
 
 .header[data-home="true"][data-overlay="true"] .header-link:hover {
@@ -746,34 +747,44 @@ html[data-nav-direction="backward"]::view-transition-old(club-header-mark) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.hero-cover-poster {
+  /* Biased up and slightly right of centre: cover crops the sides of a 16:9
+     photo hard on narrow viewports, and this keeps the subject in frame
+     instead of a slab of foreground. Crop and filter are shared with the clip
+     so the handover between them is invisible. */
+  object-position: 52% 38%;
   filter: saturate(0.95) contrast(1.02) brightness(0.72);
 }
 
+/* Stacked over the still and transparent until the clip actually plays, so a
+   slow or refused video degrades to the photograph rather than to black. */
 .hero-cover-video {
   position: absolute;
   inset: 0;
   display: block;
-  filter: saturate(0.92) contrast(1.04) brightness(0.72);
+  opacity: 0;
+  transition: opacity 700ms ease;
 }
 
-.hero-cover-video-shell .hero-brand-visual {
+.hero-cover-video[data-ready="true"] {
+  opacity: 1;
+}
+
+.hero-cover-photo-shell .hero-brand-visual {
   background: transparent;
   opacity: 0.36;
   mix-blend-mode: screen;
 }
 
-.hero-cover-video-shell .hero-brand-visual::before {
+.hero-cover-photo-shell .hero-brand-visual::before {
   opacity: 0.48;
 }
 
-.hero-cover-video-shell .hero-brand-castle {
-  opacity: 0.52;
-  background:
-    linear-gradient(180deg, rgba(13, 13, 13, 0.14), rgba(13, 13, 13, 0.42)),
-    rgba(15, 92, 92, 0.12);
+/* No ghosted mark over a photograph. The castle exists to give the brand-only
+   heroes something to look at; screened over a real picture at half opacity it
+   just landed a washed-out logo on someone's face. The circuit lines stay —
+   they read as texture, and the header already carries the real mark. */
+.hero-cover-photo-shell .hero-brand-castle {
+  display: none;
 }
 
 .hero-brand-visual {
@@ -911,6 +922,10 @@ html[data-nav-direction="backward"]::view-transition-old(club-header-mark) {
     linear-gradient(180deg, rgba(13, 13, 13, 0.16) 0%, rgba(13, 13, 13, 0.18) 28%, rgba(13, 13, 13, 0.88) 100%),
     linear-gradient(115deg, rgba(15, 92, 92, 0.18) 0%, transparent 46%, rgba(201, 107, 44, 0.16) 100%),
     linear-gradient(90deg, rgba(13, 13, 13, 0.9) 0%, rgba(13, 13, 13, 0.5) 42%, rgba(13, 13, 13, 0.12) 100%);
+}
+
+.locale-root[data-dir="rtl"] .hero-cover-overlay {
+  transform: scaleX(-1);
 }
 
 .hero-cover-inner {
@@ -4628,28 +4643,24 @@ html[data-nav-direction="backward"]::view-transition-old(club-header-mark) {
     flex-direction: column;
   }
 
+  /* The header must stay one row. Stacking brand, toggle, CTA and switcher into
+     a column pushed it to 218px tall on a 375px phone — a quarter of the
+     viewport spent on chrome, over a hero that is trying to be full-bleed. */
   .header-inner {
     padding: 0.6rem 0;
-    align-items: flex-start;
-    flex-direction: column;
+    gap: 0.75rem;
   }
 
   .header-actions {
-    width: 100%;
-    justify-content: space-between;
-    align-items: flex-start;
-    flex-direction: column;
+    flex: 0 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
+    gap: 0.6rem;
   }
 
   .nav {
     overflow-x: auto;
-    width: 100%;
     padding-bottom: 0.35rem;
-  }
-
-  .header-cta {
-    width: 100%;
-    justify-content: space-between;
   }
 
   .acpc-logo-subtitle {
@@ -4666,20 +4677,62 @@ html[data-nav-direction="backward"]::view-transition-old(club-header-mark) {
     display: inline-flex;
   }
 
-  .nav {
+  /* Four items do not fit a phone header. At 375px "Become a Sponsor" was
+     squeezed to 131px and wrapped to two lines, pushing the bar to 84px and
+     jamming the switcher against the screen edge. The nav panel already lists
+     Sponsors and every hero leads with a partner CTA, so the row keeps only
+     what has nowhere else to live: brand, menu, language. */
+  .header-cta .header-link {
     display: none;
-    flex-flow: row wrap;
-    gap: 0.25rem 0.7rem;
-    overflow: visible;
   }
 
-  .nav[data-open="true"] {
+  /* Out of the header row entirely: as a flow sibling the open menu stretched
+     the header and shoved the hero down the page. As a panel it overlays. */
+  .nav {
+    display: none;
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.4rem 1rem 0.8rem;
+    overflow: visible;
+    background: rgba(17, 19, 21, 0.97);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+  }
+
+  /* The home hero hides the nav links outright so the landing header stays
+     minimal. That rule is more specific than a bare open-state selector, so it
+     also swallowed the toggled-open panel — on a phone the Menu button on the
+     home page did nothing at all. Naming the home case here outranks it. */
+  .nav[data-open="true"],
+  .header[data-home="true"][data-overlay="true"] .nav[data-open="true"] {
     display: flex;
   }
 
   .nav-link {
-    font-size: 0.88rem;
-    padding-bottom: 0.35rem;
+    font-size: 0.95rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .nav-link:last-child {
+    border-bottom: 0;
+  }
+
+  .nav-link[data-active="true"] {
+    border-bottom-color: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+  }
+
+  /* The panel is opaque, so the transparent-header rules must not bleed in. */
+  .header[data-overlay="true"] .nav-link,
+  .header[data-home="true"][data-overlay="true"] .nav-link {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.95rem;
   }
 
   .page-hero {
@@ -4694,6 +4747,19 @@ html[data-nav-direction="backward"]::view-transition-old(club-header-mark) {
 
   .hero-cover {
     min-height: 100svh;
+  }
+
+  /* Only the home hero earns a whole phone screen. On the interior pages a
+     full-viewport cover meant the reader scrolled past a headline they had
+     already read before reaching a single word of the page. */
+  .hero-cover-static,
+  .hero-cover-brand {
+    min-height: 66svh;
+  }
+
+  .hero-cover-static .hero-cover-inner,
+  .hero-cover-brand .hero-cover-inner {
+    padding: 4.6rem 0 2.6rem;
   }
 
   .hero-cover-inner {
@@ -4729,17 +4795,13 @@ html[data-nav-direction="backward"]::view-transition-old(club-header-mark) {
     text-align: right;
   }
 
-  .locale-root[data-dir="rtl"] .header-inner,
-  .locale-root[data-dir="rtl"] .header-actions,
-  .locale-root[data-dir="rtl"] .header-cta {
-    align-items: flex-start;
-    direction: ltr;
-  }
-
-  .locale-root[data-dir="rtl"] .nav-toggle,
-  .locale-root[data-dir="rtl"] .header-link,
-  .locale-root[data-dir="rtl"] .switcher {
-    direction: rtl;
+  /* justify-items: end is what pushes the width-capped headline and copy over
+     to the right, but it also shrink-wraps the button column to its longest
+     label — so the Arabic hero CTAs came out 167px on one page and 209px on the
+     next, while English got a clean full-width pair. The action row opts back
+     out of the shrink. */
+  .locale-root[data-dir="rtl"] .hero-cover-panel .cta-row {
+    justify-self: stretch;
   }
 
   .hero-brand-castle {
@@ -4980,20 +5042,22 @@ html[data-nav-direction="backward"]::view-transition-old(club-header-mark) {
     font-size: clamp(1.85rem, 8.5vw, 2.25rem);
   }
 
-  .cta-row {
+  /* Action pairs stack and fill their container; a column flex row already
+     stretches them, so no width override is needed. The blanket
+     `.button { width: 100% }` that used to live here hit every button on the
+     page regardless of context — including .button-compact, whose whole job is
+     to be small — so one screen showed 356px, 315px and 303px buttons all
+     claiming to be "full width". */
+  .cta-row,
+  .contact-actions,
+  .journey-sponsor-panel-actions {
     flex-direction: column;
-  }
-
-  .button {
-    width: 100%;
   }
 
   .mini-grid {
     grid-template-columns: 1fr;
   }
 
-  .header-cta,
-  .contact-actions,
   .contact-inline {
     flex-direction: column;
   }
