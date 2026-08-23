@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -159,6 +160,69 @@ export default async function AboutPage({ params }: PageProps) {
           ))}
         </div>
       </section>
+
+      {settings.socialLinks.youtube ? (
+        <section className="section">
+          <SectionHead
+            kicker={currentLocale === "ar" ? "شاهد النادي" : "See the Club"}
+            title={
+              currentLocale === "ar"
+                ? "النادي في 77 ثانية."
+                : "The club in 77 seconds."
+            }
+          />
+
+          {/*
+            Deliberately a link out rather than an embed or a self-hosted file.
+            An iframe would mean relaxing frame-src and img-src, breaking the
+            all-'self' CSP this site keeps; a self-hosted MP4 would add 6-11MB
+            to every deploy and serve one fixed bitrate off shared hosting.
+            Most of our visitors are on constrained connections, so YouTube's
+            adaptive streaming is the better delivery path, and the poster below
+            costs a fraction of the bytes either alternative would.
+          */}
+          <a
+            className="promo-card"
+            href={settings.socialLinks.youtube}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <Image
+              alt={
+                currentLocale === "ar"
+                  ? "أعضاء النادي ومنظموه في صورة جماعية بعد المسابقة"
+                  : "Club members and organizers in a group photo after the contest"
+              }
+              className="promo-card-image"
+              height={720}
+              sizes="(max-width: 720px) 100vw, 1180px"
+              src="/images/heroes/club-group.jpg"
+              width={1280}
+            />
+
+            <span className="promo-card-scrim" />
+
+            <span className="promo-card-body">
+              <span className="promo-card-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M8 5.5v13l11-6.5z" />
+                </svg>
+              </span>
+
+              <span className="promo-card-text">
+                <strong>
+                  {currentLocale === "ar" ? "شاهد الفيلم التعريفي" : "Watch the promo film"}
+                </strong>
+                <span className="promo-card-meta">
+                  {currentLocale === "ar"
+                    ? "يفتح على يوتيوب في تبويب جديد"
+                    : "Opens on YouTube in a new tab"}
+                </span>
+              </span>
+            </span>
+          </a>
+        </section>
+      ) : null}
 
       <section className="section">
         <div className="panel panel-minimal">

@@ -1340,6 +1340,139 @@ html[data-nav-direction="backward"]::view-transition-old(club-header-mark) {
   font-size: 1.25rem;
 }
 
+/* Promo poster that links out to YouTube. The play glyph is decorative — the
+   link text says where it goes and that it opens elsewhere, so nothing depends
+   on reading the triangle. */
+.promo-card {
+  position: relative;
+  display: block;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #0b1320;
+  color: #ffffff;
+}
+
+.promo-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 42%;
+  filter: saturate(0.96) brightness(0.78);
+  transition: filter 220ms ease, transform 320ms ease;
+}
+
+.promo-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 13, 13, 0.1) 0%,
+    rgba(13, 13, 13, 0.24) 52%,
+    rgba(13, 13, 13, 0.86) 100%
+  );
+}
+
+.promo-card-body {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.1rem 1.25rem;
+}
+
+.promo-card-play {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(201, 107, 44, 0.92);
+  transition: background 220ms ease, transform 220ms ease;
+}
+
+/* Deliberately not mirrored under RTL. The triangle tracks playback direction,
+   not reading direction, and every player the Arabic reader already uses —
+   YouTube included, which is where this link goes — points it the same way. */
+.promo-card-play svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: #fffaf0;
+}
+
+.promo-card-text {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.promo-card-text strong {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.promo-card-meta {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.85rem;
+}
+
+.promo-card:hover .promo-card-image {
+  filter: saturate(1) brightness(0.86);
+  transform: scale(1.012);
+}
+
+.promo-card:hover .promo-card-play {
+  background: rgba(201, 107, 44, 1);
+  transform: scale(1.05);
+}
+
+/* On a phone the card is only ~170px tall, and an overlaid label took half of
+   that — so the label drops below the image and lets the thumbnail be a
+   thumbnail. */
+@media (max-width: 720px) {
+  .promo-card-scrim {
+    display: none;
+  }
+
+  .promo-card-body {
+    position: static;
+    padding: 0.85rem 1rem;
+    background: var(--bg-elevated);
+  }
+
+  .promo-card-play {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .promo-card-play svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-card-image,
+  .promo-card-play {
+    transition: none;
+  }
+
+  .promo-card:hover .promo-card-image {
+    transform: none;
+  }
+
+  .promo-card:hover .promo-card-play {
+    transform: none;
+  }
+}
+
 .section-link {
   color: var(--accent);
   font-weight: 600;
