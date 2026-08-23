@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { AcpcLogo } from "@/components/acpc-logo";
 import { Locale } from "@/lib/i18n";
@@ -21,8 +21,8 @@ type StaticHeroCoverProps = {
   className?: string;
 };
 
-const HERO_VIDEO_SRC = "/media/acpc-promo/hero-club-safe.mp4";
-const HERO_VIDEO_POSTER = "/media/acpc-promo/hero-club-safe-poster.jpg";
+const HERO_IMAGE_SRC = "/media/acpc-promo/hero-club-celebration.jpg";
+const HERO_VIDEO_SRC = "/media/acpc-promo/hero-loop.mp4";
 
 function HeroActions({ hero }: { hero: HeroBlock }) {
   return (
@@ -101,54 +101,147 @@ type NetworkInformation = {
   effectiveType?: string;
 };
 
-const SLOW_CONNECTIONS = ["slow-2g", "2g", "3g"];
+// Only the genuinely tiny tiers. `effectiveType` is a rolling estimate of RTT
+// and throughput, and Chrome routinely reports "3g" on a fast connection —
+// especially early in a page load, which is exactly when this is read. Treating
+// "3g" as slow is what withheld the clip from people on good links.
+const SLOW_CONNECTIONS = ["slow-2g", "2g"];
 
 /**
- * The hero video is decorative: the poster frame says the same thing for a
- * tenth of the bytes. So we hold the video back until the client tells us the
- * connection can carry it, and never fetch it at all under Data Saver.
+ * Decides whether this visit gets the hero clip, and reports when it is really
+ * playing rather than merely requested.
  *
- * Browsers without the Network Information API (Safari, Firefox) fall through
- * to loading it — refusing everywhere we cannot measure would strip the video
- * from a large share of visitors who can comfortably afford it.
+ * The previous attempt flipped the video's `src` on after hydration and trusted
+ * `autoplay` to notice. Nothing ever crossfaded, so a visitor could not tell a
+ * playing clip from its own first frame — which is precisely the bug report.
+ * Two rules come out of that:
+ *
+ *   1. `play()` is called explicitly on `canplay`. The autoplay attribute is
+ *      unreliable when the source is attached after mount.
+ *   2. The image is only handed over on `playing` — the event that means frames
+ *      are on screen. `canplay` can fire and then stall, which would flash the
+ *      poster back.
+ *
+ * Data Saver and the slow-connection tiers never request the clip at all, and
+ * neither does a visitor who asked for reduced motion.
  */
-function useAllowsHeavyMedia() {
-  const [allowed, setAllowed] = useState(false);
+function useHeroClip() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [wanted, setWanted] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
-
-    if (!connection) {
-      setAllowed(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
-    if (connection.saveData) {
+    const connection = (navigator as Navigator & { connection?: NetworkInformation })
+      .connection;
+
+    // No Network Information API (Safari, Firefox) means we cannot measure, and
+    // refusing everywhere we cannot measure would drop the clip for a large
+    // share of visitors who can comfortably afford it.
+    if (connection?.saveData) {
       return;
     }
 
-    setAllowed(!SLOW_CONNECTIONS.includes(connection.effectiveType ?? ""));
+    if (connection?.effectiveType && SLOW_CONNECTIONS.includes(connection.effectiveType)) {
+      return;
+    }
+
+    // Ask for the clip only once the page has finished loading, so three
+    // megabytes of decoration never compete with the fonts, the hero still, or
+    // the rest of the route. That is what makes it safe to stop guessing about
+    // bandwidth: on a slow link this is a background download nobody waits on,
+    // and on a fast one it lands about a second in.
+    let idle = 0;
+    const request = () => {
+      const schedule =
+        window.requestIdleCallback ?? ((cb: IdleRequestCallback) => window.setTimeout(cb, 200));
+      idle = schedule(() => setWanted(true)) as unknown as number;
+    };
+
+    if (document.readyState === "complete") {
+      request();
+      return () => window.cancelIdleCallback?.(idle);
+    }
+
+    window.addEventListener("load", request, { once: true });
+
+    return () => {
+      window.removeEventListener("load", request);
+      window.cancelIdleCallback?.(idle);
+    };
   }, []);
 
-  return allowed;
+  // Browsers pause a background tab's media and do not consistently resume it.
+  // Without this, switching away and back leaves a frozen frame on screen —
+  // which is indistinguishable from the clip never having worked.
+  useEffect(() => {
+    if (!wanted) {
+      return;
+    }
+
+    const resume = () => {
+      if (!document.hidden) {
+        void videoRef.current?.play().catch(() => undefined);
+      }
+    };
+
+    document.addEventListener("visibilitychange", resume);
+    return () => document.removeEventListener("visibilitychange", resume);
+  }, [wanted]);
+
+  return {
+    videoRef,
+    wanted,
+    playing,
+    onCanPlay: () => {
+      // Rejected autoplay is not an error worth surfacing: the poster is
+      // already the right thing to be looking at.
+      void videoRef.current?.play().catch(() => undefined);
+    },
+    onPlaying: () => setPlaying(true)
+  };
 }
 
+/**
+ * The home hero: a 1920x1080 still that is in the server HTML and becomes the
+ * LCP element, with an 11-second muted loop layered over it that fades in once
+ * it is genuinely playing. Both share the same crop and the same colour filter,
+ * so the handover is invisible — the clip even opens on the exact frame the
+ * still uses.
+ */
 export function AdaptiveHeroCover({ hero, locale }: AdaptiveHeroCoverProps) {
-  const allowsHeavyMedia = useAllowsHeavyMedia();
+  const clip = useHeroClip();
 
   return (
-    <section className="hero-cover hero-cover-video-shell">
+    <section className="hero-cover hero-cover-photo-shell">
       <div className="hero-cover-media">
-        <video
-          autoPlay
-          className="hero-cover-video"
-          loop
-          muted
-          playsInline
-          poster={HERO_VIDEO_POSTER}
-          preload={allowsHeavyMedia ? "auto" : "none"}
-          src={allowsHeavyMedia ? HERO_VIDEO_SRC : undefined}
+        <Image
+          alt={hero.title}
+          className="hero-cover-poster"
+          fill
+          priority
+          quality={82}
+          sizes="100vw"
+          src={HERO_IMAGE_SRC}
         />
+        {clip.wanted ? (
+          <video
+            aria-hidden="true"
+            className="hero-cover-video"
+            data-ready={clip.playing}
+            loop
+            muted
+            onCanPlay={clip.onCanPlay}
+            onPlaying={clip.onPlaying}
+            playsInline
+            preload="auto"
+            ref={clip.videoRef}
+            src={HERO_VIDEO_SRC}
+          />
+        ) : null}
         <BrandCircuitBackdrop locale={locale} />
       </div>
 

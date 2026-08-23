@@ -103,9 +103,15 @@ export default async function AboutPage({ params }: PageProps) {
   return (
     <>
       <StaticHeroCover
+        alt={
+          currentLocale === "ar"
+            ? "قاعة المسابقة في جامعة حلب وفرق الطلاب على أجهزتها"
+            : "The contest hall at the University of Aleppo, teams at their workstations"
+        }
         className="hero-cover-about"
         hero={content.hero}
         locale={currentLocale}
+        posterSrc="/images/heroes/contest-hall.jpg"
       />
 
       <section className="section">

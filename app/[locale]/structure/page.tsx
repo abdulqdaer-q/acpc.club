@@ -45,7 +45,16 @@ export default async function StructurePage({ params }: PageProps) {
 
   return (
     <>
-      <StaticHeroCover hero={content.hero} locale={currentLocale} />
+      <StaticHeroCover
+        alt={
+          currentLocale === "ar"
+            ? "منظمو النادي والمشرفون بين الفرق أثناء يوم المسابقة"
+            : "Club organizers and supervisors among the teams on contest day"
+        }
+        hero={content.hero}
+        locale={currentLocale}
+        posterSrc="/images/heroes/contest-floor.jpg"
+      />
 
       <section className="section">
         <SectionHead

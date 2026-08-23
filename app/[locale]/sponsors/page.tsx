@@ -81,8 +81,14 @@ export default async function SponsorsPage({ params }: PageProps) {
   return (
     <>
       <StaticHeroCover
+        alt={
+          currentLocale === "ar"
+            ? "مدرج ممتلئ بالطلاب في افتتاح مسابقة النادي"
+            : "A full auditorium of students at the club contest opening"
+        }
         hero={content.hero}
         locale={currentLocale}
+        posterSrc="/images/heroes/full-auditorium.jpg"
       />
 
       <section className="section">

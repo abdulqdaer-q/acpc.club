@@ -59,8 +59,14 @@ export default async function VolunteersPage({ params }: PageProps) {
       <StructuredData data={pageSchema} />
 
       <StaticHeroCover
+        alt={
+          currentLocale === "ar"
+            ? "مدرب يراجع مسألة مع أحد الفرق على طاولته"
+            : "A coach working through a problem with a team at its workstation"
+        }
         hero={content.hero}
         locale={currentLocale}
+        posterSrc="/images/heroes/team-mentoring.jpg"
       />
 
       <section className="section">
