@@ -421,7 +421,7 @@ const defaults: Record<
           roles: [
             {
               title: "Technical Systems Manager",
-              name: "Mohammad Mortakli",
+              name: "Mohammad Mazkatli",
               responsibility: "Owns contest machines, infrastructure readiness, and technical operating standards.",
               linkedin: "https://www.linkedin.com/in/mohamad-mazkatli-763715251/"
             },
@@ -439,7 +439,7 @@ const defaults: Record<
           roles: [
             {
               title: "Head of Operations",
-              name: "Mohammad Rasoul Daryas",
+              name: "Mohammad Rasoul Derbas",
               responsibility: "Coordinates logistics, check-in, materials, schedules, and on-ground flow.",
               linkedin: "https://www.linkedin.com/in/muhammed-rasoul-derbas-a71643283/?skipRedirect=true"
             },
@@ -660,81 +660,94 @@ const defaults: Record<
       seo: {
         title: "Sponsors and Partnerships | Aleppo CPC",
         description:
-          "Partner with Aleppo CPC to support competitive programming at the University of Aleppo and reach a visible club of high-potential technical talent.",
+          "Partner with Aleppo CPC: 135 registered teams and roughly 500 contestants in the 2026 university contest, up from 66 teams in 2025, four documented ICPC World Finals appearances, and around 100 volunteers and organizers.",
         keywords: [
           "Aleppo CPC sponsors",
           "sponsor university competition Syria",
           "support competitive programming",
-          "ICPC sponsorship"
+          "ICPC sponsorship",
+          "tech recruiting Syria",
+          "student contest partnership Aleppo"
         ]
       },
       hero: {
         eyebrow: "Partnerships",
-        title: "Partner with the club",
+        title: "Put your name where the talent already gathers",
         description:
-          "Aleppo CPC gives sponsors a credible way to support student excellence, strengthen technical education, and appear across a serious university competition season.",
+          "The 2026 university contest registered 135 teams and roughly 500 contestants — more than double the 66 teams of 2025. Partnering with Aleppo CPC puts your organization in front of that room, and behind the training that fills it.",
         primaryCta: {
-          label: "Start a Partnership Conversation",
+          label: "Talk to us about the 2026 season",
           href: "https://wa.me/971547001658"
         },
         secondaryCta: {
-          label: "See the club structure",
+          label: "See who you would be working with",
           href: "/en/structure"
         }
       },
       sections: [
         {
-          title: "Why partnership matters",
+          title: "What sponsorship actually buys",
           body: [
-            "ICPC training reveals students who can think under pressure, work in teams, and solve difficult technical problems with discipline.",
-            "Sponsorship helps the club expand training, improve events, support teams, and document achievement with the standard it deserves."
+            "Not advertising inventory — a season. Months of weekly training, a two-day university contest, an opening and closing in a full auditorium, and the archive that records it. Your name sits on the contest floor, the schedule, this site, and the announcements that carry the results.",
+            "It is also what lets the club raise its own standard: more training hours, more reliable contest infrastructure, and travel for the teams that earn a place at the regional level.",
+            "The tiers below are a starting point, not a price list. The exact placements, access, and reporting are agreed with each partner before the season begins."
+          ]
+        },
+        {
+          title: "The record you would be backing",
+          body: [
+            "Aleppo teams have four ICPC World Finals appearances documented with team photos, regional gold at the Arab and Africa level in 2016, and a regional silver in 2018. In 2024 the club held both the champion and runner-up places in Syria.",
+            "Growth is the more recent story: registered teams went from 66 in 2025 to 135 in 2026, delivered by roughly 100 volunteers and organizers."
           ]
         }
       ],
       tiers: [
         {
           name: "Lead Club Partner",
-          audience: "For organizations seeking category-leading visibility.",
+          audience: "For partners seeking the most prominent association with the season.",
           benefits: [
-            "Primary placement on the homepage and partnerships page",
-            "Lead mention in opening and closing communications",
-            "Priority logo placement on event collateral and social media"
+            "Lead partner acknowledgement at the opening and closing of the university contest",
+            "Priority logo position on the contest floor, the schedule, certificates, and event collateral",
+            "Primary placement on the home page and this page for the full season",
+            "A speaking slot or technical session with the teams, by arrangement"
           ]
         },
         {
           name: "Technical Partner",
-          audience: "For companies supporting talent development and event operations.",
+          audience: "For companies hiring or growing engineers, who want time with the students and not only a logo.",
           benefits: [
-            "Visible placement across event pages and digital materials",
-            "Association with student excellence and practical training",
-            "Potential participation in employer branding and recruitment moments"
+            "Logo on the contest floor, the event pages, and the season's social channels",
+            "Introductions to competing teams and the technical committee on contest day",
+            "Association with the training programme, not only the event",
+            "Employer-branding presence across the contest weekend, by arrangement"
           ]
         },
         {
           name: "Education Supporter",
-          audience: "For institutions and partners investing in long-term educational impact.",
+          audience: "For institutions, foundations, and alumni funding access rather than exposure.",
           benefits: [
-            "Recognition on the partnerships page and selected media assets",
-            "Association with volunteer, student, and university impact",
-            "Eligibility for tailored collaboration packages"
+            "Recognition on this page and in selected season media",
+            "A written account of what the contribution funded across the season",
+            "Association with the student and volunteer development side of the club",
+            "The option to fund one named line: training, equipment, or team travel"
           ]
         }
       ],
       benefits: [
         {
-          title: "Branded presence",
+          title: "A room, not an impression",
           description:
-            "Your name appears across the official site, partner acknowledgements, and event communication surfaces."
+            "Roughly 500 registered contestants, and a full auditorium at the opening. Your name is in front of a defined technical audience on a named day, rather than spread thin across an ad network."
         },
         {
-          title: "Talent proximity",
+          title: "First contact with the shortlist",
           description:
-            "You align with students who are already demonstrating analytical depth, grit, and collaborative skill."
+            "Competitive programming surfaces the students who think clearly under time pressure and work inside a team. Contest day puts you in the room with them for a full day."
         },
         {
-          title: "Public impact",
+          title: "A result you can report",
           description:
-            "Your support is tied to visible educational opportunity, not only to advertising inventory."
+            "Contests delivered, teams trained, medals documented. The club keeps a public record, so your contribution has an outcome attached to it and not just a media value."
         }
       ]
     },
@@ -1077,7 +1090,7 @@ const defaults: Record<
           roles: [
             {
               title: "مدير الأنظمة التقنية",
-              name: "محمد مرتكلي",
+              name: "محمد مزكتلي",
               responsibility: "يتابع أجهزة المسابقة وجاهزية البنية التقنية ومعايير التشغيل.",
               linkedin: "https://www.linkedin.com/in/mohamad-mazkatli-763715251/"
             },
@@ -1095,7 +1108,7 @@ const defaults: Record<
           roles: [
             {
               title: "رئيس العمليات",
-              name: "محمد رسول درياس",
+              name: "محمد رسول درباس",
               responsibility: "ينسق اللوجستيك والتسجيل والمواد والجداول وحركة المشاركين.",
               linkedin: "https://www.linkedin.com/in/muhammed-rasoul-derbas-a71643283/?skipRedirect=true"
             },
@@ -1316,80 +1329,94 @@ const defaults: Record<
       seo: {
         title: "الشراكات والرعايات | Aleppo CPC",
         description:
-          "شارك مع Aleppo CPC لدعم البرمجة التنافسية في جامعة حلب والوصول إلى نادٍ واضح من المواهب التقنية الواعدة.",
+          "شارك مع Aleppo CPC: 135 فريقاً مسجّلاً ونحو 500 متسابق في مسابقة الجامعة لعام 2026، مقارنة بـ66 فريقاً في 2025، وأربع مشاركات موثقة في نهائيات ICPC العالمية، ونحو 100 متطوع ومنظم.",
         keywords: [
           "رعاة Aleppo CPC",
           "رعاية مسابقة جامعية سوريا",
           "دعم البرمجة التنافسية",
-          "رعاية ICPC"
+          "رعاية ICPC",
+          "استقطاب الكفاءات التقنية في سوريا",
+          "شراكة مسابقة طلابية حلب"
         ]
       },
       hero: {
         eyebrow: "الشراكات",
-        title: "شراكة مع النادي",
+        title: "اسمك في المكان الذي تجتمع فيه المواهب",
         description:
-          "يمنح Aleppo CPC الرعاة طريقاً موثوقاً لدعم التميز الطلابي، وتعزيز التعليم التقني، والظهور ضمن موسم جامعي تنافسي جاد.",
+          "سجّل 135 فريقاً بنحو 500 متسابق في مسابقة الجامعة لعام 2026، أي أكثر من ضعف العدد المسجّل في 2025 وهو 66 فريقاً. والشراكة مع Aleppo CPC تضع مؤسستك أمام هذه القاعة، وخلف التدريب الذي يملؤها.",
         primaryCta: {
-          label: "ابدأ محادثة شراكة",
+          label: "لنتحدث عن موسم 2026",
           href: "https://wa.me/971547001658"
         },
         secondaryCta: {
-          label: "شاهد هيكل النادي",
+          label: "تعرّف على من ستعمل معهم",
           href: "/ar/structure"
         }
       },
       sections: [
         {
-          title: "لماذا الشراكة مهمة",
+          title: "ماذا تشتري الرعاية فعلياً",
           body: [
-            "يكشف تدريب ICPC عن طلاب قادرين على التفكير تحت الضغط، والعمل ضمن فرق، وحل مشكلات تقنية صعبة بانضباط.",
-            "تساعد الرعاية النادي على توسيع التدريب، وتحسين الفعاليات، ودعم الفرق، وتوثيق الإنجاز بالمستوى الذي يستحقه."
+            "ليست مساحة إعلانية، بل موسماً كاملاً: أشهراً من التدريب الأسبوعي، ومسابقة جامعية على يومين، وافتتاحاً وختاماً في مدرج ممتلئ، والأرشيف الذي يوثّق ذلك كله. يظهر اسمك في قاعة المسابقة، وعلى الجدول، وفي هذا الموقع، وفي الإعلانات التي تحمل النتائج.",
+            "وهي أيضاً ما يمكّن النادي من رفع معياره: ساعات تدريب أكثر، وبنية تقنية أكثر موثوقية للمسابقة، وسفرٌ للفرق التي تستحق مقعداً على المستوى الإقليمي.",
+            "والمستويات أدناه نقطة انطلاق لا قائمة أسعار؛ إذ يُتفق على تفاصيل الظهور والوصول والتقارير مع كل شريك قبل بدء الموسم."
+          ]
+        },
+        {
+          title: "السجل الذي تدعمه",
+          body: [
+            "لفرق حلب أربع مشاركات في نهائيات ICPC العالمية موثقة بصور الفرق، وذهبية إقليمية على مستوى العرب وأفريقيا في 2016، وفضية إقليمية في 2018. وفي 2024 حصد النادي المركزين الأول والثاني في سوريا.",
+            "أما الأحدث فهو النمو: انتقل عدد الفرق المسجّلة من 66 فريقاً في 2025 إلى 135 فريقاً في 2026، بجهد نحو 100 متطوع ومنظم."
           ]
         }
       ],
       tiers: [
         {
           name: "الشريك الرئيسي للنادي",
-          audience: "للجهات التي تبحث عن أعلى مستوى من الظهور والارتباط بالنادي.",
+          audience: "للشركاء الباحثين عن أبرز ارتباط ممكن بالموسم.",
           benefits: [
-            "حضور أساسي في الصفحة الرئيسية وصفحة الشراكات",
-            "ذكر بارز في الافتتاح والختام",
-            "أولوية في الظهور على المواد المطبوعة والمنشورات"
+            "الذكر كشريك رئيسي في افتتاح مسابقة الجامعة وختامها",
+            "أولوية موضع الشعار في قاعة المسابقة وعلى الجدول والشهادات والمواد المطبوعة",
+            "حضور أساسي في الصفحة الرئيسية وفي هذه الصفحة طوال الموسم",
+            "كلمة أو جلسة تقنية مع الفرق، بالتنسيق مع النادي"
           ]
         },
         {
           name: "الشريك التقني",
-          audience: "للشركات الداعمة للمواهب التقنية وتشغيل الفعاليات.",
+          audience: "للشركات التي تستقطب المهندسين أو تطوّرهم، وتريد وقتاً مع الطلاب لا شعاراً فقط.",
           benefits: [
-            "ظهور واضح في صفحات الفعاليات والمواد الرقمية",
-            "ارتباط مباشر بتميّز الطلاب والتدريب العملي",
-            "إمكانية إدماج رسائل توظيف أو بناء علامة صاحب العمل"
+            "الشعار في قاعة المسابقة وعلى صفحات الفعالية وقنوات الموسم",
+            "التعريف بالفرق المتنافسة وباللجنة التقنية في يوم المسابقة",
+            "الارتباط ببرنامج التدريب، وليس بالفعالية وحدها",
+            "حضور للتعريف بالمؤسسة كجهة عمل خلال أيام المسابقة، بالتنسيق مع النادي"
           ]
         },
         {
           name: "داعم التعليم",
-          audience: "للمؤسسات والجهات الراغبة في دعم الأثر التعليمي طويل الأمد.",
+          audience: "للمؤسسات والجهات المانحة والخريجين الذين يمولّون الإتاحة لا الظهور.",
           benefits: [
-            "ذكر في صفحة الشراكات وبعض الأصول الإعلامية المختارة",
-            "ربط العلامة بالأثر الطلابي والجامعي",
-            "إمكانية تصميم حزم تعاون مخصصة"
+            "التقدير في هذه الصفحة وفي مواد إعلامية مختارة من الموسم",
+            "تقرير مكتوب عمّا موّلته المساهمة خلال الموسم",
+            "الارتباط بالجانب الطلابي والتطوعي في عمل النادي",
+            "إمكانية تمويل بند محدد بالاسم: تدريب، أو تجهيزات، أو سفر الفرق"
           ]
         }
       ],
       benefits: [
         {
-          title: "حضور بصري واضح",
-          description: "يظهر اسم الجهة الشريكة عبر الموقع الرسمي وصفحات الشكر ورسائل الفعالية."
+          title: "قاعة حقيقية، لا مجرد انطباع",
+          description:
+            "نحو 500 متسابق مسجّل، ومدرج ممتلئ في الافتتاح. اسمك أمام جمهور تقني محدد في يوم معروف، لا موزّعاً على شبكة إعلانات."
         },
         {
-          title: "قرب من المواهب",
+          title: "أول لقاء مع القائمة القصيرة",
           description:
-            "ترتبط الجهة بطلاب يثبتون بالفعل عمقاً تحليلياً وقدرة على الالتزام والعمل الجماعي."
+            "تكشف البرمجة التنافسية عن الطلاب الذين يفكرون بوضوح تحت ضغط الوقت ويعملون داخل فريق. ويوم المسابقة يضعك معهم في القاعة نفسها ليوم كامل."
         },
         {
-          title: "أثر عام ملموس",
+          title: "نتيجة يمكن أن تُذكر في تقريرك",
           description:
-            "يرتبط دعمكم بفرصة تعليمية واضحة ومشهودة، وليس فقط بمساحة إعلانية عابرة."
+            "مسابقات أُقيمت، وفرق تدرّبت، وميداليات موثقة. يحفظ النادي سجلاً عاماً، فتصبح لمساهمتك نتيجة مرتبطة بها لا قيمة إعلانية فقط."
         }
       ]
     },

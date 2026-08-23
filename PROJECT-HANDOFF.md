@@ -142,13 +142,13 @@ root. No build.
 ### Org roles (9)
 General Supervisor AbdulQader Qassab · Club President Bassam Suleiman · Vice
 President AbdulKarim Jammal · Head of Scientific Committee Mohammad Ward Kayali ·
-Head of Operations Mohammad Rasoul Daryas · Operations Coordinator Mohammad Bitar ·
-Head of Development Mohammad Bitar · Technical Systems Manager Mohammad Mortakli ·
+Head of Operations Mohammad Rasoul Derbas · Operations Coordinator Mohammad Bitar ·
+Head of Development Mohammad Bitar · Technical Systems Manager Mohammad Mazkatli ·
 Media Manager Baraa Nayyal.
 
 Mohammad Bitar holds **two** roles — that is intentional, not a duplication. Titles
 were reconciled against the club profile document in Aug 2026; the site previously
-used "Operations Coordinator" for Daryas, which collided.
+used "Operations Coordinator" for Derbas, which collided.
 
 ---
 

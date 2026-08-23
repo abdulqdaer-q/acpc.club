@@ -120,10 +120,10 @@ these are the current, correct pairings.
 | Club President | رئيس النادي | Bassam Suleiman · بسام سليمان |
 | Vice President | نائب الرئيس | AbdulKarim Jammal · عبد الكريم جمل |
 | Head of Scientific Committee | رئيس اللجنة العلمية | Mohammad Ward Kayali · محمد ورد كيالي |
-| Head of Operations | رئيس العمليات | Mohammad Rasoul Daryas · محمد رسول درياس |
+| Head of Operations | رئيس العمليات | Mohammad Rasoul Derbas · محمد رسول درباس |
 | Operations Coordinator | منسق العمليات | Mohammad Bitar · محمد بيطار |
 | Head of Development | رئيس التطوير | Mohammad Bitar · محمد بيطار |
-| Technical Systems Manager | مدير الأنظمة التقنية | Mohammad Mortakli · محمد مرتكلي |
+| Technical Systems Manager | مدير الأنظمة التقنية | Mohammad Mazkatli · محمد مزكتلي |
 | Media Manager | مدير الإعلام | Baraa Nayyal · براء نيال |
 
 **Two things to carry forward.** Mohammad Bitar holds **two** roles — deliberate,

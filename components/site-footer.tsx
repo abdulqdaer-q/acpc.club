@@ -171,7 +171,7 @@ export function SiteFooter({ locale, settings }: SiteFooterProps) {
       <div className="shell footer-legal">
         <p>
           {locale === "ar"
-            ? "نادي طلابي جامعي مستقل يخدم طلبة جامعة حلب. ويشير استخدام ICPC إلى مجال المسابقة البرمجية الجامعية، ولا يعني تمثيل المنظمة الدولية أو التحدث باسمها."
+            ? "نادٍ طلابي جامعي مستقل يخدم طلبة جامعة حلب. ويشير استخدام اسم «ICPC» إلى مجال مسابقات البرمجة الجامعية، ولا يعني تمثيل منظمة ICPC الدولية أو الانتساب إليها."
             : "An independent university student club serving University of Aleppo students. The use of “ICPC” denotes the collegiate programming contest domain and does not imply representation of, or affiliation with, the international ICPC organization."}
         </p>
       </div>

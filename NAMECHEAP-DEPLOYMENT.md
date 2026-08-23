@@ -123,7 +123,7 @@ Then check:
 - `<html lang="ar" dir="rtl">` on `https://aleppo.icpc.club/ar` (view source)
 - Every URL in `sitemap.xml` uses `aleppo.icpc.club`, not `acpc.club`
 - The org chart on `/en/structure` shows **Head of Operations — Mohammad Rasoul
-  Daryas** and **Operations Coordinator — Mohammad Bitar**
+  Derbas** and **Operations Coordinator — Mohammad Bitar**
 - The home page "Latest Event" card shows **1-2 September 2026**
 - Footer shows `hello@aleppo.icpc.club` and the ICPC affiliation disclaimer
 - An optimized image returns a reduced size:
