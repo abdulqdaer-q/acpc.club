@@ -7,6 +7,11 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const nextConfig = {
   reactStrictMode: true,
   outputFileTracingRoot: __dirname,
+  // Opts in app/global-not-found.tsx — the only 404 that can own its own
+  // html/body, which this app needs because [locale] is the root layout.
+  experimental: {
+    globalNotFound: true
+  },
   distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   // Self-contained Node bundle for cPanel Node.js hosting. Unlike a static
   // export this keeps ISR, the route handlers, the redirect below, and on-demand

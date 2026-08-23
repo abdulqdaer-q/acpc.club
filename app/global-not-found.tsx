@@ -11,6 +11,12 @@ import "./globals.css";
  * chrome to inherit. Without this file Next serves a bare white English-only
  * page, which is jarring on a dark bilingual site.
  *
+ * It has to be global-not-found rather than not-found for exactly that reason:
+ * a plain app/not-found.tsx is required to sit under a root layout, and there
+ * is none above [locale]. Next refused to render it, so every 404 — including
+ * the /favicon.ico probe browsers make unprompted — threw, and in dev the throw
+ * took the whole server down with it until restart.
+ *
  * Copy is bilingual by design: an unmatched path tells us nothing about which
  * language the visitor wanted.
  */
